@@ -140,6 +140,14 @@ export const translations = {
     outfitCreated: 'Outfit created',
     addedToFavorites: 'Added to favorites',
     itemDeleted: 'Item removed from wardrobe',
+    welcomeBackToast: 'Welcome back!',
+    signedInSuccess: 'You have successfully signed in',
+    loginFailed: 'Login failed',
+    invalidCredentials: 'Invalid credentials',
+    accountCreated: 'Account created!',
+    welcomeToStyleMix: 'Welcome to StyleMix',
+    registrationFailed: 'Registration failed',
+    couldNotCreateAccount: 'Could not create account',
   },
   ru: {
     // Navigation
@@ -280,6 +288,14 @@ export const translations = {
     outfitCreated: 'Образ создан',
     addedToFavorites: 'Добавлено в избранное',
     itemDeleted: 'Вещь удалена из гардероба',
+    welcomeBackToast: 'С возвращением!',
+    signedInSuccess: 'Вы успешно вошли в аккаунт',
+    loginFailed: 'Ошибка входа',
+    invalidCredentials: 'Неверные данные',
+    accountCreated: 'Аккаунт создан!',
+    welcomeToStyleMix: 'Добро пожаловать в StyleMix',
+    registrationFailed: 'Ошибка регистрации',
+    couldNotCreateAccount: 'Не удалось создать аккаунт',
   }
 } as const;
 

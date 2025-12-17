@@ -298,13 +298,13 @@ function AppContent() {
             try {
               await login(email, password);
               toast({
-                title: 'Welcome back!',
-                description: 'You have successfully signed in.'
+                title: t('welcomeBackToast'),
+                description: t('signedInSuccess')
               });
             } catch (error: any) {
               toast({
-                title: 'Login failed',
-                description: error.message || 'Invalid credentials',
+                title: t('loginFailed'),
+                description: t('invalidCredentials'),
                 variant: 'destructive'
               });
             }
@@ -313,13 +313,13 @@ function AppContent() {
             try {
               await register(email, password, gender);
               toast({
-                title: 'Account created!',
-                description: 'Welcome to StyleMix.'
+                title: t('accountCreated'),
+                description: t('welcomeToStyleMix')
               });
             } catch (error: any) {
               toast({
-                title: 'Registration failed',
-                description: error.message || 'Could not create account',
+                title: t('registrationFailed'),
+                description: t('couldNotCreateAccount'),
                 variant: 'destructive'
               });
             }
