@@ -1,0 +1,210 @@
+export type Language = 'en' | 'ru';
+
+export const translations = {
+  en: {
+    // Navigation
+    home: 'Home',
+    wardrobe: 'Wardrobe',
+    generate: 'Generate',
+    history: 'History',
+    profile: 'Profile',
+    
+    // Auth
+    login: 'Sign In',
+    register: 'Sign Up',
+    email: 'Email',
+    password: 'Password',
+    confirmPassword: 'Confirm Password',
+    forgotPassword: 'Forgot password?',
+    noAccount: "Don't have an account?",
+    hasAccount: 'Already have an account?',
+    signOut: 'Sign Out',
+    
+    // Wardrobe
+    myWardrobe: 'My Wardrobe',
+    items: 'items',
+    all: 'All',
+    tops: 'Tops',
+    bottoms: 'Bottoms',
+    addClothingItem: 'Add Clothing Item',
+    takePhotoOrUpload: 'Take photo or upload',
+    category: 'Category',
+    top: 'Top',
+    bottom: 'Bottom',
+    type: 'Type',
+    selectType: 'Select type',
+    color: 'Color',
+    selectColor: 'Select color',
+    warmth: 'Warmth',
+    formality: 'Formality',
+    light: 'Light',
+    medium: 'Medium',
+    warm: 'Warm',
+    casual: 'Casual',
+    universal: 'Universal',
+    formal: 'Formal',
+    addToWardrobe: 'Add to Wardrobe',
+    emptyWardrobe: 'Your wardrobe is empty',
+    addFirstItem: 'Add your first clothing item',
+    
+    // Clothing types
+    tshirt: 'T-Shirt',
+    shirt: 'Shirt',
+    sweater: 'Sweater',
+    hoodie: 'Hoodie',
+    blouse: 'Blouse',
+    jeans: 'Jeans',
+    pants: 'Pants',
+    shorts: 'Shorts',
+    skirt: 'Skirt',
+    
+    // Generate
+    createOutfit: 'Create Outfit',
+    mood: 'Mood',
+    weather: 'Weather',
+    colors: 'Colors',
+    business: 'Business',
+    sport: 'Sport',
+    evening: 'Evening',
+    hot: 'Hot',
+    cool: 'Cool',
+    cold: 'Cold',
+    
+    // Color names
+    black: 'Black',
+    white: 'White',
+    blue: 'Blue',
+    red: 'Red',
+    green: 'Green',
+    gray: 'Gray',
+    beige: 'Beige',
+    pink: 'Pink',
+    
+    // Profile
+    favoriteColors: 'Favorite Colors',
+    defaultWeather: 'Default Weather',
+    gender: 'Gender',
+    male: 'Male',
+    female: 'Female',
+    wardrobeItems: 'Wardrobe items',
+    outfitsGenerated: 'Outfits generated',
+    likedOutfits: 'Liked outfits',
+    language: 'Language',
+    
+    // Outfit
+    yourOutfit: 'Your Outfit',
+    likeIt: 'Like it!',
+    tryAgain: 'Try again',
+    noOutfitFound: 'No outfit found',
+    
+    // Messages
+    welcome: 'Welcome to StyleMix',
+    welcomeSubtitle: 'Create stylish outfits from your wardrobe',
+    itemAdded: 'Item added to wardrobe',
+    outfitSaved: 'Outfit saved',
+  },
+  ru: {
+    // Navigation
+    home: 'Главная',
+    wardrobe: 'Гардероб',
+    generate: 'Создать',
+    history: 'История',
+    profile: 'Профиль',
+    
+    // Auth
+    login: 'Войти',
+    register: 'Регистрация',
+    email: 'Email',
+    password: 'Пароль',
+    confirmPassword: 'Подтвердите пароль',
+    forgotPassword: 'Забыли пароль?',
+    noAccount: 'Нет аккаунта?',
+    hasAccount: 'Уже есть аккаунт?',
+    signOut: 'Выйти',
+    
+    // Wardrobe
+    myWardrobe: 'Мой гардероб',
+    items: 'вещей',
+    all: 'Все',
+    tops: 'Верх',
+    bottoms: 'Низ',
+    addClothingItem: 'Добавить вещь',
+    takePhotoOrUpload: 'Сделать фото или загрузить',
+    category: 'Категория',
+    top: 'Верх',
+    bottom: 'Низ',
+    type: 'Тип',
+    selectType: 'Выберите тип',
+    color: 'Цвет',
+    selectColor: 'Выберите цвет',
+    warmth: 'Теплота',
+    formality: 'Формальность',
+    light: 'Легкая',
+    medium: 'Средняя',
+    warm: 'Теплая',
+    casual: 'Повседневный',
+    universal: 'Универсальный',
+    formal: 'Формальный',
+    addToWardrobe: 'Добавить в гардероб',
+    emptyWardrobe: 'Ваш гардероб пуст',
+    addFirstItem: 'Добавьте первую вещь',
+    
+    // Clothing types
+    tshirt: 'Футболка',
+    shirt: 'Рубашка',
+    sweater: 'Свитер',
+    hoodie: 'Худи',
+    blouse: 'Блузка',
+    jeans: 'Джинсы',
+    pants: 'Брюки',
+    shorts: 'Шорты',
+    skirt: 'Юбка',
+    
+    // Generate
+    createOutfit: 'Создать образ',
+    mood: 'Настроение',
+    weather: 'Погода',
+    colors: 'Цвета',
+    business: 'Деловой',
+    sport: 'Спортивный',
+    evening: 'Вечерний',
+    hot: 'Жарко',
+    cool: 'Прохладно',
+    cold: 'Холодно',
+    
+    // Color names
+    black: 'Черный',
+    white: 'Белый',
+    blue: 'Синий',
+    red: 'Красный',
+    green: 'Зеленый',
+    gray: 'Серый',
+    beige: 'Бежевый',
+    pink: 'Розовый',
+    
+    // Profile
+    favoriteColors: 'Любимые цвета',
+    defaultWeather: 'Погода по умолчанию',
+    gender: 'Пол',
+    male: 'Мужской',
+    female: 'Женский',
+    wardrobeItems: 'Вещей в гардеробе',
+    outfitsGenerated: 'Образов создано',
+    likedOutfits: 'Понравившихся',
+    language: 'Язык',
+    
+    // Outfit
+    yourOutfit: 'Ваш образ',
+    likeIt: 'Нравится!',
+    tryAgain: 'Другой вариант',
+    noOutfitFound: 'Образ не найден',
+    
+    // Messages
+    welcome: 'Добро пожаловать в StyleMix',
+    welcomeSubtitle: 'Создавайте стильные образы из вашего гардероба',
+    itemAdded: 'Вещь добавлена в гардероб',
+    outfitSaved: 'Образ сохранен',
+  }
+} as const;
+
+export type TranslationKey = keyof typeof translations.en;

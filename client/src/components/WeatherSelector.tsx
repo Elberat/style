@@ -1,4 +1,6 @@
 import { Sun, CloudSun, Cloud, Snowflake } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import type { TranslationKey } from '@/lib/i18n';
 
 type Weather = 'hot' | 'warm' | 'cool' | 'cold';
 
@@ -7,14 +9,16 @@ interface WeatherSelectorProps {
   onChange: (weather: Weather) => void;
 }
 
-const weathers = [
-  { value: 'hot' as Weather, label: 'Hot', temp: '>25C', icon: Sun, color: 'text-orange-500' },
-  { value: 'warm' as Weather, label: 'Warm', temp: '15-25C', icon: CloudSun, color: 'text-yellow-500' },
-  { value: 'cool' as Weather, label: 'Cool', temp: '5-15C', icon: Cloud, color: 'text-blue-400' },
-  { value: 'cold' as Weather, label: 'Cold', temp: '<5C', icon: Snowflake, color: 'text-cyan-400' }
+const weathers: { value: Weather; labelKey: TranslationKey; temp: string; icon: typeof Sun; color: string }[] = [
+  { value: 'hot', labelKey: 'hot', temp: '>25C', icon: Sun, color: 'text-orange-500' },
+  { value: 'warm', labelKey: 'warm', temp: '15-25C', icon: CloudSun, color: 'text-yellow-500' },
+  { value: 'cool', labelKey: 'cool', temp: '5-15C', icon: Cloud, color: 'text-blue-400' },
+  { value: 'cold', labelKey: 'cold', temp: '<5C', icon: Snowflake, color: 'text-cyan-400' }
 ];
 
 export default function WeatherSelector({ selected, onChange }: WeatherSelectorProps) {
+  const { t } = useLanguage();
+  
   return (
     <div className="grid grid-cols-4 gap-2">
       {weathers.map((weather) => {
@@ -33,7 +37,7 @@ export default function WeatherSelector({ selected, onChange }: WeatherSelectorP
             }`}
           >
             <Icon className={`h-7 w-7 ${!isSelected ? weather.color : ''}`} />
-            <span className="text-sm font-medium">{weather.label}</span>
+            <span className="text-sm font-medium">{t(weather.labelKey)}</span>
             <span className={`text-xs ${isSelected ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
               {weather.temp}
             </span>

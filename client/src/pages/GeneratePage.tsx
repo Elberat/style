@@ -5,6 +5,7 @@ import MoodSelector from '@/components/MoodSelector';
 import WeatherSelector from '@/components/WeatherSelector';
 import ColorChip from '@/components/ColorChip';
 import { colorOptions } from '@/lib/mockData';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 type Mood = 'casual' | 'business' | 'sport' | 'evening';
 type Weather = 'hot' | 'warm' | 'cool' | 'cold';
@@ -15,6 +16,7 @@ interface GeneratePageProps {
 }
 
 export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) {
+  const { t } = useLanguage();
   const [mood, setMood] = useState<Mood>('casual');
   const [weather, setWeather] = useState<Weather>('warm');
   const [selectedColors, setSelectedColors] = useState<string[]>(['black', 'white']);
@@ -43,24 +45,24 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <h1 className="text-lg font-semibold ml-2">Create Outfit</h1>
+          <h1 className="text-lg font-semibold ml-2">{t('createOutfit')}</h1>
         </div>
       </header>
 
       <main className="p-4 space-y-6">
         <section>
-          <h2 className="text-base font-semibold mb-3">Mood</h2>
+          <h2 className="text-base font-semibold mb-3">{t('mood')}</h2>
           <MoodSelector selected={mood} onChange={setMood} />
         </section>
 
         <section>
-          <h2 className="text-base font-semibold mb-3">Weather</h2>
+          <h2 className="text-base font-semibold mb-3">{t('weather')}</h2>
           <WeatherSelector selected={weather} onChange={setWeather} />
         </section>
 
         <section>
           <h2 className="text-base font-semibold mb-3">
-            Colors
+            {t('colors')}
             {selectedColors.length > 0 && (
               <span className="text-muted-foreground font-normal text-xs ml-1">
                 ({selectedColors.length})
@@ -88,7 +90,7 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
             data-testid="button-create-outfit"
           >
             <Sparkles className="h-5 w-5 mr-2" />
-            Create Outfit
+            {t('createOutfit')}
           </Button>
         </section>
       </main>

@@ -1,19 +1,23 @@
 import { Home, Shirt, Sparkles, History, User } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import type { TranslationKey } from '@/lib/i18n';
 
 interface BottomNavProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
 }
 
-const navItems = [
-  { id: 'dashboard', icon: Home, label: 'Home' },
-  { id: 'wardrobe', icon: Shirt, label: 'Wardrobe' },
-  { id: 'generate', icon: Sparkles, label: 'Generate' },
-  { id: 'history', icon: History, label: 'History' },
-  { id: 'profile', icon: User, label: 'Profile' }
+const navItems: { id: string; icon: typeof Home; labelKey: TranslationKey }[] = [
+  { id: 'dashboard', icon: Home, labelKey: 'home' },
+  { id: 'wardrobe', icon: Shirt, labelKey: 'wardrobe' },
+  { id: 'generate', icon: Sparkles, labelKey: 'generate' },
+  { id: 'history', icon: History, labelKey: 'history' },
+  { id: 'profile', icon: User, labelKey: 'profile' }
 ];
 
 export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
+  const { t } = useLanguage();
+  
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-16 bg-card border-t border-card-border z-50">
       <div className="flex items-center justify-around h-full max-w-lg mx-auto px-4">
@@ -33,7 +37,7 @@ export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               }`}
             >
               <Icon className={`h-5 w-5 ${isActive ? 'stroke-[2.5]' : ''}`} />
-              <span className="text-xs font-medium">{item.label}</span>
+              <span className="text-xs font-medium">{t(item.labelKey)}</span>
             </button>
           );
         })}

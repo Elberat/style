@@ -1,4 +1,6 @@
 import { Check } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import type { TranslationKey } from '@/lib/i18n';
 
 interface ColorChipProps {
   color: string;
@@ -8,7 +10,8 @@ interface ColorChipProps {
   onToggle: () => void;
 }
 
-export default function ColorChip({ color, hex, label, selected, onToggle }: ColorChipProps) {
+export default function ColorChip({ color, hex, selected, onToggle }: ColorChipProps) {
+  const { t } = useLanguage();
   const isLight = hex === '#FFFFFF' || hex === '#FAFAFA';
   
   return (
@@ -30,7 +33,7 @@ export default function ColorChip({ color, hex, label, selected, onToggle }: Col
           </div>
         )}
       </div>
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="text-xs text-muted-foreground">{t(color as TranslationKey)}</span>
     </button>
   );
 }

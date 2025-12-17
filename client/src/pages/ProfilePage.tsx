@@ -1,8 +1,9 @@
-import { LogOut, Moon, Sun, User, Shirt, Heart, Settings } from 'lucide-react';
+import { LogOut, Moon, Sun, User, Shirt, Heart, Settings, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { colorOptions } from '@/lib/mockData';
 
 interface ProfilePageProps {
@@ -24,20 +25,31 @@ interface ProfilePageProps {
 
 export default function ProfilePage({ user, stats, onLogout }: ProfilePageProps) {
   const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
 
   return (
     <div className="min-h-screen bg-background pb-20">
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="flex items-center justify-between h-16 px-4">
-          <h1 className="text-xl font-semibold">Profile</h1>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            data-testid="button-theme-toggle"
-          >
-            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </Button>
+        <div className="flex items-center justify-between h-16 px-4 gap-2">
+          <h1 className="text-xl font-semibold">{t('profile')}</h1>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setLanguage(language === 'ru' ? 'en' : 'ru')}
+              data-testid="button-language-toggle"
+            >
+              <Globe className="h-5 w-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              data-testid="button-theme-toggle"
+            >
+              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -51,34 +63,32 @@ export default function ProfilePage({ user, stats, onLogout }: ProfilePageProps)
         </section>
 
         <section>
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Statistics</h3>
           <div className="grid grid-cols-3 gap-3">
             <Card>
               <CardContent className="p-4 text-center">
                 <Shirt className="h-5 w-5 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-2xl font-bold">{stats.wardrobeCount}</p>
-                <p className="text-xs text-muted-foreground">Items</p>
+                <p className="text-xs text-muted-foreground">{t('wardrobeItems')}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <Settings className="h-5 w-5 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-2xl font-bold">{stats.outfitCount}</p>
-                <p className="text-xs text-muted-foreground">Outfits</p>
+                <p className="text-xs text-muted-foreground">{t('outfitsGenerated')}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <Heart className="h-5 w-5 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-2xl font-bold">{stats.likedCount}</p>
-                <p className="text-xs text-muted-foreground">Favorites</p>
+                <p className="text-xs text-muted-foreground">{t('likedOutfits')}</p>
               </CardContent>
             </Card>
           </div>
         </section>
 
         <section>
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Preferences</h3>
           <Card>
             <CardContent className="p-4 space-y-4">
               <div>
@@ -118,7 +128,7 @@ export default function ProfilePage({ user, stats, onLogout }: ProfilePageProps)
             data-testid="button-logout"
           >
             <LogOut className="h-4 w-4 mr-2" />
-            Sign Out
+            {t('signOut')}
           </Button>
         </section>
       </main>

@@ -1,4 +1,6 @@
 import { Coffee, Briefcase, Dumbbell, Wine } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import type { TranslationKey } from '@/lib/i18n';
 
 type Mood = 'casual' | 'business' | 'sport' | 'evening';
 
@@ -7,14 +9,16 @@ interface MoodSelectorProps {
   onChange: (mood: Mood) => void;
 }
 
-const moods = [
-  { value: 'casual' as Mood, label: 'Casual', icon: Coffee, color: 'bg-blue-500' },
-  { value: 'business' as Mood, label: 'Business', icon: Briefcase, color: 'bg-gray-700' },
-  { value: 'sport' as Mood, label: 'Sport', icon: Dumbbell, color: 'bg-green-500' },
-  { value: 'evening' as Mood, label: 'Evening', icon: Wine, color: 'bg-purple-500' }
+const moods: { value: Mood; labelKey: TranslationKey; icon: typeof Coffee }[] = [
+  { value: 'casual', labelKey: 'casual', icon: Coffee },
+  { value: 'business', labelKey: 'business', icon: Briefcase },
+  { value: 'sport', labelKey: 'sport', icon: Dumbbell },
+  { value: 'evening', labelKey: 'evening', icon: Wine }
 ];
 
 export default function MoodSelector({ selected, onChange }: MoodSelectorProps) {
+  const { t } = useLanguage();
+  
   return (
     <div className="grid grid-cols-4 gap-2">
       {moods.map((mood) => {
@@ -33,7 +37,7 @@ export default function MoodSelector({ selected, onChange }: MoodSelectorProps) 
             }`}
           >
             <Icon className="h-7 w-7" />
-            <span className="text-sm font-medium">{mood.label}</span>
+            <span className="text-sm font-medium">{t(mood.labelKey)}</span>
           </button>
         );
       })}

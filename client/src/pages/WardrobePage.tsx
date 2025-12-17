@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import ClothingCard from '@/components/ClothingCard';
 import AddClothingModal from '@/components/AddClothingModal';
+import { useLanguage } from '@/contexts/LanguageContext';
 import type { ClothingItem } from '@/lib/mockData';
 
 interface WardrobePageProps {
@@ -15,6 +16,7 @@ interface WardrobePageProps {
 type FilterCategory = 'all' | 'top' | 'bottom';
 
 export default function WardrobePage({ items, onAddItem, onDeleteItem }: WardrobePageProps) {
+  const { t } = useLanguage();
   const [showAddModal, setShowAddModal] = useState(false);
   const [filter, setFilter] = useState<FilterCategory>('all');
 
@@ -29,9 +31,9 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
     <div className="min-h-screen bg-background pb-20">
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
         <div className="flex items-center justify-between h-16 px-4 gap-2">
-          <h1 className="text-xl font-semibold">My Wardrobe</h1>
+          <h1 className="text-xl font-semibold">{t('myWardrobe')}</h1>
           <div className="flex items-center gap-2">
-            <Badge variant="secondary">{items.length} items</Badge>
+            <Badge variant="secondary">{items.length} {t('items')}</Badge>
             <Button
               size="icon"
               onClick={() => setShowAddModal(true)}
@@ -49,7 +51,7 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
             onClick={() => setFilter('all')}
             data-testid="filter-all"
           >
-            All ({items.length})
+            {t('all')} ({items.length})
           </Button>
           <Button
             size="sm"
@@ -57,7 +59,7 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
             onClick={() => setFilter('top')}
             data-testid="filter-tops"
           >
-            Tops ({topCount})
+            {t('tops')} ({topCount})
           </Button>
           <Button
             size="sm"
@@ -65,7 +67,7 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
             onClick={() => setFilter('bottom')}
             data-testid="filter-bottoms"
           >
-            Bottoms ({bottomCount})
+            {t('bottoms')} ({bottomCount})
           </Button>
         </div>
       </header>
