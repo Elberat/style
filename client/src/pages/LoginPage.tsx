@@ -29,11 +29,11 @@ export default function LoginPage({ onLogin, onRegister }: LoginPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4 relative">
       <Button
         variant="ghost"
         size="icon"
-        className="absolute top-4 right-4"
+        className="fixed top-4 right-4 z-50"
         onClick={toggleTheme}
         data-testid="button-theme-toggle"
       >
