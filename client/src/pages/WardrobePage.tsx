@@ -78,13 +78,13 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
             <div className="h-24 w-24 rounded-full bg-muted flex items-center justify-center mb-4">
               <Filter className="h-10 w-10 text-muted-foreground" />
             </div>
-            <h3 className="text-lg font-medium mb-2">No items yet</h3>
+            <h3 className="text-lg font-medium mb-2">{t('noItemsYet')}</h3>
             <p className="text-muted-foreground mb-6">
-              Add clothes to your wardrobe to start generating outfits
+              {t('addClothesToStart')}
             </p>
             <Button onClick={() => setShowAddModal(true)} data-testid="button-add-first">
               <Plus className="h-4 w-4 mr-2" />
-              Add First Item
+              {t('addFirstItem')}
             </Button>
           </div>
         ) : (

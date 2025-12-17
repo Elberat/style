@@ -13,13 +13,14 @@ interface ColorChipProps {
 export default function ColorChip({ color, hex, selected, onToggle }: ColorChipProps) {
   const { t } = useLanguage();
   const isLight = hex === '#FFFFFF' || hex === '#FAFAFA';
+  const translatedColor = t(color as TranslationKey);
   
   return (
     <button
       data-testid={`color-chip-${color}`}
       onClick={onToggle}
       className={`relative flex flex-col items-center gap-1 group flex-shrink-0`}
-      aria-label={`Select ${label} color`}
+      aria-label={translatedColor}
     >
       <div 
         className={`h-14 w-14 rounded-full transition-all ${

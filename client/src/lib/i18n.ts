@@ -45,7 +45,9 @@ export const translations = {
     formal: 'Formal',
     addToWardrobe: 'Add to Wardrobe',
     emptyWardrobe: 'Your wardrobe is empty',
-    addFirstItem: 'Add your first clothing item',
+    noItemsYet: 'No items yet',
+    addClothesToStart: 'Add clothes to your wardrobe to start generating outfits',
+    addFirstItem: 'Add First Item',
     
     // Clothing types
     tshirt: 'T-Shirt',
@@ -147,7 +149,9 @@ export const translations = {
     formal: 'Формальный',
     addToWardrobe: 'Добавить в гардероб',
     emptyWardrobe: 'Ваш гардероб пуст',
-    addFirstItem: 'Добавьте первую вещь',
+    noItemsYet: 'Пока нет вещей',
+    addClothesToStart: 'Добавьте одежду в гардероб, чтобы начать создавать образы',
+    addFirstItem: 'Добавить первую вещь',
     
     // Clothing types
     tshirt: 'Футболка',
