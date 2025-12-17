@@ -26,13 +26,13 @@ export default function WeatherSelector({ selected, onChange }: WeatherSelectorP
             key={weather.value}
             data-testid={`weather-${weather.value}`}
             onClick={() => onChange(weather.value)}
-            className={`flex flex-col items-center justify-center gap-0.5 h-16 rounded-lg transition-all ${
+            className={`flex flex-col items-center justify-center gap-0.5 h-[4.5rem] rounded-xl transition-all ${
               isSelected 
                 ? 'bg-primary text-primary-foreground' 
                 : 'bg-card border border-card-border hover-elevate'
             }`}
           >
-            <Icon className={`h-5 w-5 ${!isSelected ? weather.color : ''}`} />
+            <Icon className={`h-6 w-6 ${!isSelected ? weather.color : ''}`} />
             <span className="text-xs font-medium">{weather.label}</span>
             <span className={`text-[10px] ${isSelected ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
               {weather.temp}
