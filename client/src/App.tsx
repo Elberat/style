@@ -16,11 +16,12 @@ import GeneratePage from '@/pages/GeneratePage';
 import OutfitPage from '@/pages/OutfitPage';
 import HistoryPage from '@/pages/HistoryPage';
 import ProfilePage from '@/pages/ProfilePage';
+import FavoritesPage from '@/pages/FavoritesPage';
 import { colorOptions } from '@/lib/mockData';
 import { useToast } from '@/hooks/use-toast';
 import type { ClothingItem as MockClothingItem, Outfit as MockOutfit } from '@/lib/mockData';
 
-type Page = 'dashboard' | 'wardrobe' | 'generate' | 'outfit' | 'history' | 'profile';
+type Page = 'dashboard' | 'wardrobe' | 'generate' | 'outfit' | 'history' | 'profile' | 'favorites';
 
 interface ApiClothingItem {
   id: string;
@@ -111,6 +112,7 @@ function AppContent() {
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [currentOutfit, setCurrentOutfit] = useState<MockOutfit | null>(null);
+  const [deletingItemId, setDeletingItemId] = useState<string | null>(null);
 
   const getErrorMessage = (error: Error): string => {
     const msg = error.message.toLowerCase();
@@ -158,14 +160,17 @@ function AppContent() {
   // Delete clothing mutation
   const deleteClothingMutation = useMutation({
     mutationFn: async (id: string) => {
+      setDeletingItemId(id);
       await apiRequest('DELETE', `/api/wardrobe/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/wardrobe'] });
       toast({ title: t('success'), description: t('itemDeleted') });
+      setDeletingItemId(null);
     },
     onError: (error: Error) => {
       toast({ title: t('error'), description: getErrorMessage(error), variant: 'destructive' });
+      setDeletingItemId(null);
     }
   });
 
@@ -345,8 +350,7 @@ function AppContent() {
               setCurrentPage('outfit');
             }}
             onViewHistory={() => {
-              setCurrentPage('history');
-              setActiveTab('history');
+              setCurrentPage('favorites');
             }}
           />
         );
@@ -356,6 +360,8 @@ function AppContent() {
             items={wardrobeItems}
             onAddItem={handleAddItem}
             onDeleteItem={handleDeleteItem}
+            isAddingItem={addClothingMutation.isPending}
+            deletingItemId={deletingItemId}
           />
         );
       case 'generate':
@@ -366,6 +372,7 @@ function AppContent() {
               setActiveTab('dashboard');
             }}
             onGenerate={handleGenerateOutfit}
+            isGenerating={createOutfitMutation.isPending}
           />
         );
       case 'outfit':
@@ -389,12 +396,28 @@ function AppContent() {
               weather: currentOutfit.weather,
               colors: []
             })}
+            isLiking={likeOutfitMutation.isPending}
+            isGenerating={createOutfitMutation.isPending}
           />
         );
       case 'history':
         return (
           <HistoryPage
             outfits={outfits}
+            onOutfitClick={(outfit) => {
+              setCurrentOutfit(outfit);
+              setCurrentPage('outfit');
+            }}
+          />
+        );
+      case 'favorites':
+        return (
+          <FavoritesPage
+            outfits={outfits}
+            onBack={() => {
+              setCurrentPage('dashboard');
+              setActiveTab('dashboard');
+            }}
             onOutfitClick={(outfit) => {
               setCurrentOutfit(outfit);
               setCurrentPage('outfit');
@@ -416,10 +439,6 @@ function AppContent() {
             }}
             onLogout={async () => {
               await logout();
-              toast({
-                title: 'Signed out',
-                description: 'See you next time!'
-              });
             }}
           />
         );

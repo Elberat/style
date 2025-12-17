@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Trash2, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { ClothingItem } from '@/lib/mockData';
 
@@ -7,9 +7,10 @@ interface ClothingCardProps {
   onDelete?: (id: string) => void;
   showDelete?: boolean;
   onClick?: () => void;
+  isDeleting?: boolean;
 }
 
-export default function ClothingCard({ item, onDelete, showDelete = false, onClick }: ClothingCardProps) {
+export default function ClothingCard({ item, onDelete, showDelete = false, onClick, isDeleting = false }: ClothingCardProps) {
   return (
     <div 
       className="relative aspect-square rounded-xl overflow-hidden group cursor-pointer"
@@ -39,11 +40,18 @@ export default function ClothingCard({ item, onDelete, showDelete = false, onCli
           data-testid={`delete-clothing-${item.id}`}
           onClick={(e) => {
             e.stopPropagation();
-            onDelete?.(item.id);
+            if (!isDeleting) {
+              onDelete?.(item.id);
+            }
           }}
-          className="absolute top-2 right-2 h-8 w-8 rounded-full bg-destructive/90 text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+          disabled={isDeleting}
+          className={`absolute top-2 right-2 h-8 w-8 rounded-full bg-destructive/90 text-destructive-foreground flex items-center justify-center transition-opacity ${isDeleting ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
         >
-          <Trash2 className="h-4 w-4" />
+          {isDeleting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Trash2 className="h-4 w-4" />
+          )}
         </button>
       )}
     </div>

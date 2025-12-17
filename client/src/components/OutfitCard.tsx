@@ -1,4 +1,4 @@
-import { ThumbsUp, ThumbsDown, RefreshCw, Dice5 } from 'lucide-react';
+import { ThumbsUp, ThumbsDown, RefreshCw, Dice5, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Outfit } from '@/lib/mockData';
@@ -10,6 +10,8 @@ interface OutfitCardProps {
   onReplace?: (type: 'top' | 'bottom') => void;
   onNewOutfit?: () => void;
   showActions?: boolean;
+  isLiking?: boolean;
+  isGenerating?: boolean;
 }
 
 export default function OutfitCard({ 
@@ -18,7 +20,9 @@ export default function OutfitCard({
   onDislike, 
   onReplace, 
   onNewOutfit,
-  showActions = true 
+  showActions = true,
+  isLiking = false,
+  isGenerating = false
 }: OutfitCardProps) {
   return (
     <div className="flex flex-col gap-4">
@@ -77,9 +81,14 @@ export default function OutfitCard({
             variant="outline"
             className="h-14 w-14 rounded-full"
             onClick={onDislike}
+            disabled={isLiking || isGenerating}
             data-testid="button-dislike"
           >
-            <ThumbsDown className="h-6 w-6" />
+            {isGenerating ? (
+              <Loader2 className="h-6 w-6 animate-spin" />
+            ) : (
+              <ThumbsDown className="h-6 w-6" />
+            )}
           </Button>
           
           <Button
@@ -87,18 +96,28 @@ export default function OutfitCard({
             variant="outline"
             className="h-14 w-14 rounded-full"
             onClick={onNewOutfit}
+            disabled={isLiking || isGenerating}
             data-testid="button-new-outfit"
           >
-            <Dice5 className="h-6 w-6" />
+            {isGenerating ? (
+              <Loader2 className="h-6 w-6 animate-spin" />
+            ) : (
+              <Dice5 className="h-6 w-6" />
+            )}
           </Button>
           
           <Button
             size="icon"
             className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 text-white border-0"
             onClick={onLike}
+            disabled={isLiking || isGenerating}
             data-testid="button-like"
           >
-            <ThumbsUp className="h-6 w-6" />
+            {isLiking ? (
+              <Loader2 className="h-6 w-6 animate-spin" />
+            ) : (
+              <ThumbsUp className="h-6 w-6" />
+            )}
           </Button>
         </div>
       )}

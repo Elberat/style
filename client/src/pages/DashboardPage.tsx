@@ -105,22 +105,22 @@ export default function DashboardPage({
           </div>
         </section>
 
-        {recentOutfits.length > 0 && (
+        {recentOutfits.filter(o => o.liked === true).length > 0 && (
           <section>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold">{t('recentOutfits')}</h2>
+              <h2 className="text-lg font-semibold">{t('likedOutfits')}</h2>
               <Button 
                 variant="ghost" 
                 size="sm" 
                 className="text-muted-foreground"
                 onClick={onViewHistory}
-                data-testid="button-view-history"
+                data-testid="button-view-favorites"
               >
                 {t('viewAll')} <ChevronRight className="h-4 w-4 ml-1" />
               </Button>
             </div>
             <div className="flex gap-4 overflow-x-auto pb-2 -mx-4 px-4">
-              {recentOutfits.slice(0, 5).map(outfit => (
+              {recentOutfits.filter(o => o.liked === true).slice(0, 5).map(outfit => (
                 <div key={outfit.id} className="flex-shrink-0 w-36">
                   <OutfitMiniCard 
                     outfit={outfit} 

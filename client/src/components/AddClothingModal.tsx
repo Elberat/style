@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react';
-import { Upload, Camera } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Upload, Camera, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import {
@@ -30,6 +30,8 @@ interface AddClothingModalProps {
     formality: number;
     imageUrl: string;
   }) => void;
+  isLoading?: boolean;
+  onSuccess?: () => void;
 }
 
 const topTypes: { value: string; labelKey: TranslationKey }[] = [
@@ -46,7 +48,7 @@ const bottomTypes: { value: string; labelKey: TranslationKey }[] = [
   { value: 'skirt', labelKey: 'skirt' }
 ];
 
-export default function AddClothingModal({ open, onClose, onAdd }: AddClothingModalProps) {
+export default function AddClothingModal({ open, onClose, onAdd, isLoading = false, onSuccess }: AddClothingModalProps) {
   const { t } = useLanguage();
   const [category, setCategory] = useState<'top' | 'bottom'>('top');
   const [type, setType] = useState('');
@@ -72,7 +74,7 @@ export default function AddClothingModal({ open, onClose, onAdd }: AddClothingMo
   };
 
   const handleSubmit = () => {
-    if (!type || !color) return;
+    if (!type || !color || isLoading) return;
     
     onAdd({
       category,
@@ -82,7 +84,9 @@ export default function AddClothingModal({ open, onClose, onAdd }: AddClothingMo
       formality: parseInt(formality),
       imageUrl: imageUrl || 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop'
     });
-    
+  };
+
+  const resetForm = () => {
     setCategory('top');
     setType('');
     setColor('');
@@ -90,8 +94,17 @@ export default function AddClothingModal({ open, onClose, onAdd }: AddClothingMo
     setFormality('2');
     setImageUrl('');
     setImagePreview(null);
-    onClose();
   };
+
+  const [wasLoading, setWasLoading] = useState(false);
+
+  useEffect(() => {
+    if (wasLoading && !isLoading) {
+      resetForm();
+      onSuccess?.();
+    }
+    setWasLoading(isLoading);
+  }, [isLoading]);
 
   const types = category === 'top' ? topTypes : bottomTypes;
 
@@ -241,10 +254,17 @@ export default function AddClothingModal({ open, onClose, onAdd }: AddClothingMo
           <Button 
             className="w-full h-12" 
             onClick={handleSubmit}
-            disabled={!type || !color}
+            disabled={!type || !color || isLoading}
             data-testid="button-add-item"
           >
-            {t('addToWardrobe')}
+            {isLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                {t('saving')}
+              </>
+            ) : (
+              t('addToWardrobe')
+            )}
           </Button>
         </div>
       </DialogContent>

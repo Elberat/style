@@ -4,7 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import OutfitCard from '@/components/OutfitCard';
 import ReplaceItemSheet from '@/components/ReplaceItemSheet';
+import { useLanguage } from '@/contexts/LanguageContext';
 import type { Outfit, ClothingItem } from '@/lib/mockData';
+import type { TranslationKey } from '@/lib/i18n';
 
 interface OutfitPageProps {
   outfit: Outfit;
@@ -14,6 +16,8 @@ interface OutfitPageProps {
   onDislike: () => void;
   onReplace: (type: 'top' | 'bottom', item: ClothingItem) => void;
   onNewOutfit: () => void;
+  isLiking?: boolean;
+  isGenerating?: boolean;
 }
 
 const weatherIcons = {
@@ -30,8 +34,11 @@ export default function OutfitPage({
   onLike, 
   onDislike, 
   onReplace,
-  onNewOutfit 
+  onNewOutfit,
+  isLiking = false,
+  isGenerating = false
 }: OutfitPageProps) {
+  const { t } = useLanguage();
   const [replaceType, setReplaceType] = useState<'top' | 'bottom' | null>(null);
   
   const WeatherIcon = weatherIcons[outfit.weather];
@@ -51,7 +58,7 @@ export default function OutfitPage({
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <h1 className="text-xl font-semibold">Your Outfit</h1>
+          <h1 className="text-xl font-semibold">{t('yourOutfit')}</h1>
           <div className="w-9" />
         </div>
       </header>
@@ -59,11 +66,11 @@ export default function OutfitPage({
       <main className="p-4 space-y-4">
         <div className="flex items-center gap-2 flex-wrap">
           <Badge variant="secondary" className="capitalize">
-            {outfit.mood}
+            {t(outfit.mood as TranslationKey)}
           </Badge>
           <Badge variant="outline" className="gap-1">
             <WeatherIcon className="h-3 w-3" />
-            {outfit.weather}
+            {t(outfit.weather as TranslationKey)}
           </Badge>
         </div>
 
@@ -73,10 +80,12 @@ export default function OutfitPage({
           onDislike={onDislike}
           onReplace={(type) => setReplaceType(type)}
           onNewOutfit={onNewOutfit}
+          isLiking={isLiking}
+          isGenerating={isGenerating}
         />
 
         <p className="text-center text-sm text-muted-foreground pt-2">
-          Tap on an item to see alternatives
+          {t('tapToReplace')}
         </p>
       </main>
 

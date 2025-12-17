@@ -92,6 +92,13 @@ export const translations = {
     outfitsGenerated: 'Outfits generated',
     likedOutfits: 'Liked outfits',
     language: 'Language',
+    favorites: 'Favorites',
+    noFavorites: 'No favorites yet',
+    noFavoritesSubtitle: 'Like outfits to add them to your favorites',
+    generating: 'Generating...',
+    saving: 'Saving...',
+    deleting: 'Deleting...',
+    tapToReplace: 'Tap on an item to see alternatives',
     
     // Outfit
     yourOutfit: 'Your Outfit',
@@ -240,6 +247,13 @@ export const translations = {
     outfitsGenerated: 'Образов создано',
     likedOutfits: 'Понравившихся',
     language: 'Язык',
+    favorites: 'Избранное',
+    noFavorites: 'Пока нет избранных',
+    noFavoritesSubtitle: 'Лайкайте образы, чтобы добавить их в избранное',
+    generating: 'Генерация...',
+    saving: 'Сохранение...',
+    deleting: 'Удаление...',
+    tapToReplace: 'Нажмите на вещь, чтобы увидеть альтернативы',
     
     // Outfit
     yourOutfit: 'Ваш образ',

@@ -11,11 +11,14 @@ interface WardrobePageProps {
   items: ClothingItem[];
   onAddItem: (item: Omit<ClothingItem, 'id' | 'userId' | 'tags' | 'colorHex' | 'imageUrl'> & { imageUrl: string }) => void;
   onDeleteItem: (id: string) => void;
+  isAddingItem?: boolean;
+  deletingItemId?: string | null;
+  onAddSuccess?: () => void;
 }
 
 type FilterCategory = 'all' | 'top' | 'bottom';
 
-export default function WardrobePage({ items, onAddItem, onDeleteItem }: WardrobePageProps) {
+export default function WardrobePage({ items, onAddItem, onDeleteItem, isAddingItem = false, deletingItemId = null, onAddSuccess }: WardrobePageProps) {
   const { t } = useLanguage();
   const [showAddModal, setShowAddModal] = useState(false);
   const [filter, setFilter] = useState<FilterCategory>('all');
@@ -95,6 +98,7 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
                 item={item}
                 showDelete
                 onDelete={onDeleteItem}
+                isDeleting={deletingItemId === item.id}
               />
             ))}
           </div>
@@ -103,7 +107,7 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
 
       <AddClothingModal
         open={showAddModal}
-        onClose={() => setShowAddModal(false)}
+        onClose={() => !isAddingItem && setShowAddModal(false)}
         onAdd={(item) => {
           onAddItem({
             category: item.category,
@@ -114,6 +118,8 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
             imageUrl: item.imageUrl
           });
         }}
+        isLoading={isAddingItem}
+        onSuccess={() => setShowAddModal(false)}
       />
     </div>
   );

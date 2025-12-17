@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Sparkles } from 'lucide-react';
+import { ArrowLeft, Sparkles, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import MoodSelector from '@/components/MoodSelector';
 import WeatherSelector from '@/components/WeatherSelector';
@@ -13,9 +13,10 @@ type Weather = 'hot' | 'warm' | 'cool' | 'cold';
 interface GeneratePageProps {
   onBack: () => void;
   onGenerate: (settings: { mood: Mood; weather: Weather; colors: string[] }) => void;
+  isGenerating?: boolean;
 }
 
-export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) {
+export default function GeneratePage({ onBack, onGenerate, isGenerating = false }: GeneratePageProps) {
   const { t } = useLanguage();
   const [mood, setMood] = useState<Mood>('casual');
   const [weather, setWeather] = useState<Weather>('warm');
@@ -87,10 +88,20 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
           <Button 
             className="w-full h-14 text-base"
             onClick={handleGenerate}
+            disabled={isGenerating}
             data-testid="button-create-outfit"
           >
-            <Sparkles className="h-5 w-5 mr-2" />
-            {t('createOutfit')}
+            {isGenerating ? (
+              <>
+                <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                {t('generating')}
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-5 w-5 mr-2" />
+                {t('createOutfit')}
+              </>
+            )}
           </Button>
         </section>
       </main>
