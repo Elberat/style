@@ -32,7 +32,7 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-20">
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
         <div className="flex items-center h-16 px-4">
           <Button
@@ -67,7 +67,7 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
               </span>
             )}
           </h2>
-          <div className="flex gap-4 overflow-x-auto pb-2 -mx-4 px-4">
+          <div className="flex gap-4 overflow-x-auto pb-4 pt-2 -mx-4 px-4 scrollbar-hide">
             {colorOptions.map(color => (
               <ColorChip
                 key={color.name}
@@ -91,18 +91,18 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
             </div>
           </div>
         </section>
-      </main>
 
-      <div className="fixed bottom-20 left-0 right-0 p-4 bg-background border-t border-border">
-        <Button 
-          className="w-full h-14 text-lg"
-          onClick={handleGenerate}
-          data-testid="button-create-outfit"
-        >
-          <Sparkles className="h-5 w-5 mr-2" />
-          Create Outfit
-        </Button>
-      </div>
+        <section className="pt-2 pb-4">
+          <Button 
+            className="w-full h-14 text-lg"
+            onClick={handleGenerate}
+            data-testid="button-create-outfit"
+          >
+            <Sparkles className="h-5 w-5 mr-2" />
+            Create Outfit
+          </Button>
+        </section>
+      </main>
     </div>
   );
 }

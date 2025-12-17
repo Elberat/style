@@ -28,12 +28,21 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
   return (
     <div className="min-h-screen bg-background pb-20">
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="flex items-center justify-between h-16 px-4">
+        <div className="flex items-center justify-between h-16 px-4 gap-2">
           <h1 className="text-xl font-semibold">My Wardrobe</h1>
-          <Badge variant="secondary">{items.length} items</Badge>
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary">{items.length} items</Badge>
+            <Button
+              size="icon"
+              onClick={() => setShowAddModal(true)}
+              data-testid="button-add-fab"
+            >
+              <Plus className="h-5 w-5" />
+            </Button>
+          </div>
         </div>
         
-        <div className="flex gap-2 px-4 pb-3 overflow-x-auto">
+        <div className="flex gap-2 px-4 pb-3 overflow-x-auto scrollbar-hide">
           <Button
             size="sm"
             variant={filter === 'all' ? 'default' : 'outline'}
@@ -89,15 +98,6 @@ export default function WardrobePage({ items, onAddItem, onDeleteItem }: Wardrob
           </div>
         )}
       </main>
-
-      <Button
-        size="icon"
-        className="fixed bottom-20 right-4 h-14 w-14 rounded-full shadow-lg"
-        onClick={() => setShowAddModal(true)}
-        data-testid="button-add-fab"
-      >
-        <Plus className="h-6 w-6" />
-      </Button>
 
       <AddClothingModal
         open={showAddModal}
