@@ -80,7 +80,7 @@ function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className="fixed top-4 right-4 z-50"
+      style={{ position: 'fixed', top: '1rem', right: '1rem', zIndex: 9999 }}
       onClick={toggleTheme}
       data-testid="button-theme-toggle"
     >
