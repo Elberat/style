@@ -104,6 +104,25 @@ export const translations = {
     welcomeSubtitle: 'Create stylish outfits from your wardrobe',
     itemAdded: 'Item added to wardrobe',
     outfitSaved: 'Outfit saved',
+    
+    // Dashboard
+    welcomeBack: 'Welcome back,',
+    generateNewOutfit: 'Generate New Outfit',
+    quickSettings: 'Quick Settings',
+    lastMood: 'Last Mood',
+    recentOutfits: 'Recent Outfits',
+    viewAll: 'View all',
+    tipOfTheDay: 'Tip of the day',
+    tipText: 'Light tops with dark bottoms create a classic, balanced look.',
+    
+    // History
+    outfitHistory: 'Outfit History',
+    saved: 'saved',
+    noOutfitsYet: 'No outfits yet',
+    generateAndSave: 'Generate some outfits and save your favorites',
+    
+    // Profile extras
+    noFavoritesSet: 'No favorites set',
   },
   ru: {
     // Navigation
@@ -208,6 +227,25 @@ export const translations = {
     welcomeSubtitle: 'Создавайте стильные образы из вашего гардероба',
     itemAdded: 'Вещь добавлена в гардероб',
     outfitSaved: 'Образ сохранен',
+    
+    // Dashboard
+    welcomeBack: 'С возвращением,',
+    generateNewOutfit: 'Создать новый образ',
+    quickSettings: 'Быстрые настройки',
+    lastMood: 'Последнее настроение',
+    recentOutfits: 'Недавние образы',
+    viewAll: 'Смотреть все',
+    tipOfTheDay: 'Совет дня',
+    tipText: 'Светлый верх с темным низом создает классический сбалансированный образ.',
+    
+    // History
+    outfitHistory: 'История образов',
+    saved: 'сохранено',
+    noOutfitsYet: 'Пока нет образов',
+    generateAndSave: 'Создайте образы и сохраняйте понравившиеся',
+    
+    // Profile extras
+    noFavoritesSet: 'Не выбраны',
   }
 } as const;
 

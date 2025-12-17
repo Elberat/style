@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { colorOptions } from '@/lib/mockData';
+import type { TranslationKey } from '@/lib/i18n';
 
 interface ProfilePageProps {
   user: {
@@ -59,7 +60,7 @@ export default function ProfilePage({ user, stats, onLogout }: ProfilePageProps)
             <User className="h-10 w-10 text-primary" />
           </div>
           <h2 className="text-lg font-semibold">{user.email}</h2>
-          <Badge variant="secondary" className="mt-2 capitalize">{user.gender}</Badge>
+          <Badge variant="secondary" className="mt-2 capitalize">{t(user.gender as TranslationKey)}</Badge>
         </section>
 
         <section>
@@ -92,7 +93,7 @@ export default function ProfilePage({ user, stats, onLogout }: ProfilePageProps)
           <Card>
             <CardContent className="p-4 space-y-4">
               <div>
-                <p className="text-sm text-muted-foreground mb-2">Favorite Colors</p>
+                <p className="text-sm text-muted-foreground mb-2">{t('favoriteColors')}</p>
                 <div className="flex gap-2 flex-wrap">
                   {user.preferences.favoriteColors.length > 0 ? (
                     user.preferences.favoriteColors.map(color => {
@@ -103,18 +104,18 @@ export default function ProfilePage({ user, stats, onLogout }: ProfilePageProps)
                             className="h-4 w-4 rounded-full border border-border"
                             style={{ backgroundColor: colorData?.hex || '#ccc' }}
                           />
-                          <span className="text-sm capitalize">{color}</span>
+                          <span className="text-sm capitalize">{t(color as TranslationKey)}</span>
                         </div>
                       );
                     })
                   ) : (
-                    <span className="text-sm text-muted-foreground">No favorites set</span>
+                    <span className="text-sm text-muted-foreground">{t('noFavoritesSet')}</span>
                   )}
                 </div>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground mb-2">Default Weather</p>
-                <Badge variant="outline" className="capitalize">{user.preferences.defaultWeather}</Badge>
+                <p className="text-sm text-muted-foreground mb-2">{t('defaultWeather')}</p>
+                <Badge variant="outline" className="capitalize">{t(user.preferences.defaultWeather as TranslationKey)}</Badge>
               </div>
             </CardContent>
           </Card>
