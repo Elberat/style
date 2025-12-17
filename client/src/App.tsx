@@ -3,8 +3,10 @@ import { QueryClientProvider, useQuery, useMutation } from '@tanstack/react-quer
 import { queryClient, apiRequest } from './lib/queryClient';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { ThemeProvider } from '@/contexts/ThemeContext';
+import { ThemeProvider, useTheme } from '@/contexts/ThemeContext';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import { Button } from '@/components/ui/button';
+import { Moon, Sun } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
 import LoginPage from '@/pages/LoginPage';
 import DashboardPage from '@/pages/DashboardPage';
@@ -70,6 +72,21 @@ function mapApiToMockOutfit(outfit: ApiOutfit): MockOutfit {
     liked: outfit.liked,
     createdAt: new Date(outfit.createdAt)
   };
+}
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="fixed top-4 right-4 z-50"
+      onClick={toggleTheme}
+      data-testid="button-theme-toggle"
+    >
+      {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+    </Button>
+  );
 }
 
 function AppContent() {
@@ -394,6 +411,7 @@ function App() {
       <TooltipProvider>
         <ThemeProvider>
           <AuthProvider>
+            <ThemeToggle />
             <AppContent />
             <Toaster />
           </AuthProvider>

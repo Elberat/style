@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Shirt, Eye, EyeOff, Moon, Sun } from 'lucide-react';
+import { Shirt, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useTheme } from '@/contexts/ThemeContext';
 
 interface LoginPageProps {
   onLogin: (email: string, password: string) => void;
@@ -17,7 +16,6 @@ export default function LoginPage({ onLogin, onRegister }: LoginPageProps) {
   const [password, setPassword] = useState('');
   const [gender, setGender] = useState<'male' | 'female'>('female');
   const [showPassword, setShowPassword] = useState(false);
-  const { theme, toggleTheme } = useTheme();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,17 +27,7 @@ export default function LoginPage({ onLogin, onRegister }: LoginPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4 relative">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="fixed top-4 right-4 z-50"
-        onClick={toggleTheme}
-        data-testid="button-theme-toggle"
-      >
-        {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-      </Button>
-
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center space-y-4">
           <div className="mx-auto h-16 w-16 bg-primary rounded-2xl flex items-center justify-center">
