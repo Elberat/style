@@ -19,7 +19,7 @@ export default function ColorChip({ color, hex, label, selected, onToggle }: Col
       aria-label={`Select ${label} color`}
     >
       <div 
-        className={`h-11 w-11 rounded-full transition-all ${
+        className={`h-14 w-14 rounded-full transition-all ${
           selected ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''
         } ${isLight ? 'border border-border' : ''}`}
         style={{ backgroundColor: hex }}

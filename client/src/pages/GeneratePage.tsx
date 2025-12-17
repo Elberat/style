@@ -47,19 +47,19 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
         </div>
       </header>
 
-      <main className="p-4 space-y-5">
+      <main className="p-4 space-y-6">
         <section>
-          <h2 className="text-sm font-semibold mb-3">Mood</h2>
+          <h2 className="text-base font-semibold mb-3">Mood</h2>
           <MoodSelector selected={mood} onChange={setMood} />
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold mb-3">Weather</h2>
+          <h2 className="text-base font-semibold mb-3">Weather</h2>
           <WeatherSelector selected={weather} onChange={setWeather} />
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold mb-3">
+          <h2 className="text-base font-semibold mb-3">
             Colors
             {selectedColors.length > 0 && (
               <span className="text-muted-foreground font-normal text-xs ml-1">
@@ -83,7 +83,7 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
 
         <section className="pt-2">
           <Button 
-            className="w-full h-12"
+            className="w-full h-14 text-base"
             onClick={handleGenerate}
             data-testid="button-create-outfit"
           >
