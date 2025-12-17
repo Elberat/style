@@ -415,7 +415,7 @@ function AppContent() {
   return (
     <div className="min-h-screen bg-background">
       {renderPage()}
-      {currentPage !== 'generate' && currentPage !== 'outfit' && (
+      {currentPage !== 'outfit' && (
         <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
       )}
     </div>

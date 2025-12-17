@@ -34,7 +34,7 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
   return (
     <div className="min-h-screen bg-background pb-20">
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
-        <div className="flex items-center h-16 px-4">
+        <div className="flex items-center h-12 px-4">
           <Button
             variant="ghost"
             size="icon"
@@ -43,31 +43,31 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <h1 className="text-xl font-semibold ml-2">Create Outfit</h1>
+          <h1 className="text-lg font-semibold ml-2">Create Outfit</h1>
         </div>
       </header>
 
-      <main className="p-4 space-y-8">
+      <main className="p-3 space-y-4">
         <section>
-          <h2 className="text-lg font-semibold mb-4">Mood</h2>
+          <h2 className="text-sm font-semibold mb-2">Mood</h2>
           <MoodSelector selected={mood} onChange={setMood} />
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold mb-4">Weather</h2>
+          <h2 className="text-sm font-semibold mb-2">Weather</h2>
           <WeatherSelector selected={weather} onChange={setWeather} />
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold mb-4">
-            Color Preferences
+          <h2 className="text-sm font-semibold mb-2">
+            Colors
             {selectedColors.length > 0 && (
-              <span className="text-muted-foreground font-normal text-sm ml-2">
-                ({selectedColors.length} selected)
+              <span className="text-muted-foreground font-normal text-xs ml-1">
+                ({selectedColors.length})
               </span>
             )}
           </h2>
-          <div className="flex gap-4 overflow-x-auto pb-4 pt-2 -mx-4 px-4 scrollbar-hide">
+          <div className="flex gap-3 overflow-x-auto pb-2 pt-1 -mx-3 px-3 scrollbar-hide">
             {colorOptions.map(color => (
               <ColorChip
                 key={color.name}
@@ -81,20 +81,9 @@ export default function GeneratePage({ onBack, onGenerate }: GeneratePageProps) 
           </div>
         </section>
 
-        <section className="pt-4">
-          <div className="bg-card rounded-xl p-4 border border-card-border">
-            <h3 className="font-medium mb-2">Summary</h3>
-            <div className="space-y-1 text-sm text-muted-foreground">
-              <p>Style: <span className="text-foreground capitalize">{mood}</span></p>
-              <p>Weather: <span className="text-foreground capitalize">{weather}</span></p>
-              <p>Colors: <span className="text-foreground capitalize">{selectedColors.join(', ') || 'Any'}</span></p>
-            </div>
-          </div>
-        </section>
-
-        <section className="pt-2 pb-4">
+        <section>
           <Button 
-            className="w-full h-14 text-lg"
+            className="w-full h-12"
             onClick={handleGenerate}
             data-testid="button-create-outfit"
           >

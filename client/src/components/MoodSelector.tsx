@@ -16,7 +16,7 @@ const moods = [
 
 export default function MoodSelector({ selected, onChange }: MoodSelectorProps) {
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-4 gap-2">
       {moods.map((mood) => {
         const Icon = mood.icon;
         const isSelected = selected === mood.value;
@@ -26,14 +26,14 @@ export default function MoodSelector({ selected, onChange }: MoodSelectorProps) 
             key={mood.value}
             data-testid={`mood-${mood.value}`}
             onClick={() => onChange(mood.value)}
-            className={`flex flex-col items-center justify-center gap-2 h-24 rounded-xl transition-all ${
+            className={`flex flex-col items-center justify-center gap-1 h-16 rounded-lg transition-all ${
               isSelected 
                 ? 'bg-primary text-primary-foreground' 
                 : 'bg-card border border-card-border hover-elevate'
             }`}
           >
-            <Icon className="h-8 w-8" />
-            <span className="text-sm font-medium">{mood.label}</span>
+            <Icon className="h-5 w-5" />
+            <span className="text-xs font-medium">{mood.label}</span>
           </button>
         );
       })}
