@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { queryClient } from './lib/queryClient';
+import { useState } from 'react';
+import { QueryClientProvider, useQuery, useMutation } from '@tanstack/react-query';
+import { queryClient, apiRequest } from './lib/queryClient';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from '@/contexts/ThemeContext';
@@ -13,21 +13,147 @@ import GeneratePage from '@/pages/GeneratePage';
 import OutfitPage from '@/pages/OutfitPage';
 import HistoryPage from '@/pages/HistoryPage';
 import ProfilePage from '@/pages/ProfilePage';
-import { mockClothingItems, mockOutfits, colorOptions, type ClothingItem, type Outfit } from '@/lib/mockData';
+import { colorOptions } from '@/lib/mockData';
 import { useToast } from '@/hooks/use-toast';
+import type { ClothingItem as MockClothingItem, Outfit as MockOutfit } from '@/lib/mockData';
 
 type Page = 'dashboard' | 'wardrobe' | 'generate' | 'outfit' | 'history' | 'profile';
+
+interface ApiClothingItem {
+  id: string;
+  userId: string;
+  category: 'top' | 'bottom';
+  type: string;
+  color: string;
+  colorHex: string;
+  imageUrl: string;
+  warmth: number;
+  formality: number;
+}
+
+interface ApiOutfit {
+  id: string;
+  userId: string;
+  topId: string;
+  bottomId: string;
+  weather: 'hot' | 'warm' | 'cool' | 'cold';
+  mood: 'casual' | 'business' | 'sport' | 'evening';
+  liked: boolean | null;
+  createdAt: string;
+  top: ApiClothingItem;
+  bottom: ApiClothingItem;
+}
+
+function mapApiToMockClothing(item: ApiClothingItem): MockClothingItem {
+  return {
+    id: item.id,
+    userId: item.userId,
+    category: item.category,
+    type: item.type as MockClothingItem['type'],
+    color: item.color,
+    colorHex: item.colorHex,
+    imageUrl: item.imageUrl,
+    tags: [item.type, item.color],
+    warmth: item.warmth,
+    formality: item.formality
+  };
+}
+
+function mapApiToMockOutfit(outfit: ApiOutfit): MockOutfit {
+  return {
+    id: outfit.id,
+    userId: outfit.userId,
+    top: mapApiToMockClothing(outfit.top),
+    bottom: mapApiToMockClothing(outfit.bottom),
+    weather: outfit.weather,
+    mood: outfit.mood,
+    liked: outfit.liked,
+    createdAt: new Date(outfit.createdAt)
+  };
+}
 
 function AppContent() {
   const { user, isAuthenticated, login, register, logout } = useAuth();
   const { toast } = useToast();
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
   const [activeTab, setActiveTab] = useState('dashboard');
-  
-  // todo: remove mock functionality - replace with API data
-  const [wardrobeItems, setWardrobeItems] = useState<ClothingItem[]>(mockClothingItems);
-  const [outfits, setOutfits] = useState<Outfit[]>(mockOutfits);
-  const [currentOutfit, setCurrentOutfit] = useState<Outfit | null>(null);
+  const [currentOutfit, setCurrentOutfit] = useState<MockOutfit | null>(null);
+
+  // Fetch wardrobe items
+  const { data: wardrobeData = [], refetch: refetchWardrobe } = useQuery<ApiClothingItem[]>({
+    queryKey: ['/api/wardrobe'],
+    enabled: isAuthenticated
+  });
+  const wardrobeItems = wardrobeData.map(mapApiToMockClothing);
+
+  // Fetch outfits
+  const { data: outfitsData = [], refetch: refetchOutfits } = useQuery<ApiOutfit[]>({
+    queryKey: ['/api/outfits'],
+    enabled: isAuthenticated
+  });
+  const outfits = outfitsData.map(mapApiToMockOutfit);
+
+  // Add clothing mutation
+  const addClothingMutation = useMutation({
+    mutationFn: async (item: { category: string; type: string; color: string; colorHex: string; imageUrl: string; warmth: number; formality: number }) => {
+      const response = await apiRequest('POST', '/api/wardrobe', item);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/wardrobe'] });
+      toast({ title: 'Item Added!', description: 'Your clothing has been added to the wardrobe.' });
+    },
+    onError: (error: Error) => {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    }
+  });
+
+  // Delete clothing mutation
+  const deleteClothingMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest('DELETE', `/api/wardrobe/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/wardrobe'] });
+      toast({ title: 'Item Removed', description: 'The item has been removed from your wardrobe.' });
+    },
+    onError: (error: Error) => {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    }
+  });
+
+  // Create outfit mutation
+  const createOutfitMutation = useMutation({
+    mutationFn: async (outfit: { topId: string; bottomId: string; weather: string; mood: string }) => {
+      const response = await apiRequest('POST', '/api/outfits', outfit);
+      return response.json();
+    },
+    onSuccess: (data: ApiOutfit) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/outfits'] });
+      setCurrentOutfit(mapApiToMockOutfit(data));
+      setCurrentPage('outfit');
+      toast({ title: 'Outfit Generated!', description: 'Here is your new outfit suggestion.' });
+    },
+    onError: (error: Error) => {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    }
+  });
+
+  // Like outfit mutation
+  const likeOutfitMutation = useMutation({
+    mutationFn: async ({ id, liked }: { id: string; liked: boolean }) => {
+      const response = await apiRequest('PATCH', `/api/outfits/${id}/like`, { liked });
+      return response.json();
+    },
+    onSuccess: (data: ApiOutfit) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/outfits'] });
+      setCurrentOutfit(mapApiToMockOutfit(data));
+      toast({ title: 'Saved!', description: 'Outfit added to your favorites.' });
+    },
+    onError: (error: Error) => {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    }
+  });
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -39,7 +165,6 @@ function AppContent() {
   };
 
   const handleGenerateOutfit = (settings: { mood: 'casual' | 'business' | 'sport' | 'evening'; weather: 'hot' | 'warm' | 'cool' | 'cold'; colors: string[] }) => {
-    // todo: remove mock functionality - replace with actual generation algorithm
     const tops = wardrobeItems.filter(i => i.category === 'top');
     const bottoms = wardrobeItems.filter(i => i.category === 'bottom');
     
@@ -52,37 +177,31 @@ function AppContent() {
       return;
     }
 
-    const randomTop = tops[Math.floor(Math.random() * tops.length)];
-    const randomBottom = bottoms[Math.floor(Math.random() * bottoms.length)];
+    // Simple matching: filter by preferred colors if any, then pick random
+    let matchingTops = tops;
+    let matchingBottoms = bottoms;
     
-    const newOutfit: Outfit = {
-      id: Date.now().toString(),
-      userId: '1',
-      top: randomTop,
-      bottom: randomBottom,
+    if (settings.colors.length > 0) {
+      const colorMatchTops = tops.filter(t => settings.colors.includes(t.color));
+      const colorMatchBottoms = bottoms.filter(b => settings.colors.includes(b.color));
+      if (colorMatchTops.length > 0) matchingTops = colorMatchTops;
+      if (colorMatchBottoms.length > 0) matchingBottoms = colorMatchBottoms;
+    }
+
+    const randomTop = matchingTops[Math.floor(Math.random() * matchingTops.length)];
+    const randomBottom = matchingBottoms[Math.floor(Math.random() * matchingBottoms.length)];
+    
+    createOutfitMutation.mutate({
+      topId: randomTop.id,
+      bottomId: randomBottom.id,
       weather: settings.weather,
-      mood: settings.mood,
-      liked: null,
-      createdAt: new Date()
-    };
-    
-    setCurrentOutfit(newOutfit);
-    setCurrentPage('outfit');
-    toast({
-      title: 'Outfit Generated!',
-      description: 'Here is your new outfit suggestion.'
+      mood: settings.mood
     });
   };
 
   const handleLikeOutfit = () => {
     if (currentOutfit) {
-      const likedOutfit = { ...currentOutfit, liked: true };
-      setOutfits(prev => [likedOutfit, ...prev]);
-      setCurrentOutfit(likedOutfit);
-      toast({
-        title: 'Saved!',
-        description: 'Outfit added to your favorites.'
-      });
+      likeOutfitMutation.mutate({ id: currentOutfit.id, liked: true });
     }
   };
 
@@ -96,7 +215,7 @@ function AppContent() {
     }
   };
 
-  const handleReplaceItem = (type: 'top' | 'bottom', item: ClothingItem) => {
+  const handleReplaceItem = (type: 'top' | 'bottom', item: MockClothingItem) => {
     if (currentOutfit) {
       const updatedOutfit = {
         ...currentOutfit,
@@ -106,51 +225,55 @@ function AppContent() {
     }
   };
 
-  const handleAddItem = (item: Omit<ClothingItem, 'id' | 'userId' | 'tags' | 'colorHex'> & { imageUrl: string }) => {
+  const handleAddItem = (item: Omit<MockClothingItem, 'id' | 'userId' | 'tags' | 'colorHex'> & { imageUrl: string }) => {
     const colorData = colorOptions.find(c => c.name === item.color);
-    const newItem: ClothingItem = {
-      id: Date.now().toString(),
-      userId: '1',
+    addClothingMutation.mutate({
       category: item.category,
       type: item.type,
       color: item.color,
       colorHex: colorData?.hex || '#888888',
       imageUrl: item.imageUrl,
-      tags: [item.type, item.color],
       warmth: item.warmth,
       formality: item.formality
-    };
-    setWardrobeItems(prev => [newItem, ...prev]);
-    toast({
-      title: 'Item Added!',
-      description: `${item.color} ${item.type} has been added to your wardrobe.`
     });
   };
 
   const handleDeleteItem = (id: string) => {
-    setWardrobeItems(prev => prev.filter(item => item.id !== id));
-    toast({
-      title: 'Item Removed',
-      description: 'The item has been removed from your wardrobe.'
-    });
+    deleteClothingMutation.mutate(id);
   };
 
   if (!isAuthenticated) {
     return (
       <LoginPage
         onLogin={async (email, password) => {
-          await login(email, password);
-          toast({
-            title: 'Welcome back!',
-            description: 'You have successfully signed in.'
-          });
+          try {
+            await login(email, password);
+            toast({
+              title: 'Welcome back!',
+              description: 'You have successfully signed in.'
+            });
+          } catch (error: any) {
+            toast({
+              title: 'Login failed',
+              description: error.message || 'Invalid credentials',
+              variant: 'destructive'
+            });
+          }
         }}
         onRegister={async (email, password, gender) => {
-          await register(email, password, gender);
-          toast({
-            title: 'Account created!',
-            description: 'Welcome to StyleMix.'
-          });
+          try {
+            await register(email, password, gender);
+            toast({
+              title: 'Account created!',
+              description: 'Welcome to StyleMix.'
+            });
+          } catch (error: any) {
+            toast({
+              title: 'Registration failed',
+              description: error.message || 'Could not create account',
+              variant: 'destructive'
+            });
+          }
         }}
       />
     );
@@ -241,8 +364,8 @@ function AppContent() {
               outfitCount: outfits.length,
               likedCount: outfits.filter(o => o.liked).length
             }}
-            onLogout={() => {
-              logout();
+            onLogout={async () => {
+              await logout();
               toast({
                 title: 'Signed out',
                 description: 'See you next time!'
