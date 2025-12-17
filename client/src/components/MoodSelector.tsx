@@ -1,0 +1,42 @@
+import { Coffee, Briefcase, Dumbbell, Wine } from 'lucide-react';
+
+type Mood = 'casual' | 'business' | 'sport' | 'evening';
+
+interface MoodSelectorProps {
+  selected: Mood;
+  onChange: (mood: Mood) => void;
+}
+
+const moods = [
+  { value: 'casual' as Mood, label: 'Casual', icon: Coffee, color: 'bg-blue-500' },
+  { value: 'business' as Mood, label: 'Business', icon: Briefcase, color: 'bg-gray-700' },
+  { value: 'sport' as Mood, label: 'Sport', icon: Dumbbell, color: 'bg-green-500' },
+  { value: 'evening' as Mood, label: 'Evening', icon: Wine, color: 'bg-purple-500' }
+];
+
+export default function MoodSelector({ selected, onChange }: MoodSelectorProps) {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      {moods.map((mood) => {
+        const Icon = mood.icon;
+        const isSelected = selected === mood.value;
+        
+        return (
+          <button
+            key={mood.value}
+            data-testid={`mood-${mood.value}`}
+            onClick={() => onChange(mood.value)}
+            className={`flex flex-col items-center justify-center gap-2 h-24 rounded-xl transition-all ${
+              isSelected 
+                ? 'bg-primary text-primary-foreground' 
+                : 'bg-card border border-card-border hover-elevate'
+            }`}
+          >
+            <Icon className="h-8 w-8" />
+            <span className="text-sm font-medium">{mood.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

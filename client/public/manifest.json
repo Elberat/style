@@ -1,0 +1,22 @@
+{
+  "name": "StyleMix - Smart Outfit Generator",
+  "short_name": "StyleMix",
+  "description": "AI-powered outfit generator that creates stylish looks from your wardrobe",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8B5CF6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
