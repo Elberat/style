@@ -123,6 +123,23 @@ export const translations = {
     
     // Profile extras
     noFavoritesSet: 'No favorites set',
+    
+    // Errors
+    error: 'Error',
+    errorOccurred: 'An error occurred',
+    imageTooLarge: 'Image is too large. Please use a smaller photo (max 10MB)',
+    networkError: 'Network error. Please check your connection',
+    serverError: 'Server error. Please try again later',
+    notEnoughItems: 'Not enough items',
+    addTopAndBottom: 'Please add at least one top and one bottom to your wardrobe',
+    failedToAddItem: 'Failed to add item',
+    failedToDeleteItem: 'Failed to delete item',
+    failedToCreateOutfit: 'Failed to create outfit',
+    failedToSaveOutfit: 'Failed to save outfit',
+    success: 'Success',
+    outfitCreated: 'Outfit created',
+    addedToFavorites: 'Added to favorites',
+    itemDeleted: 'Item removed from wardrobe',
   },
   ru: {
     // Navigation
@@ -246,6 +263,23 @@ export const translations = {
     
     // Profile extras
     noFavoritesSet: 'Не выбраны',
+    
+    // Errors
+    error: 'Ошибка',
+    errorOccurred: 'Произошла ошибка',
+    imageTooLarge: 'Изображение слишком большое. Используйте фото меньшего размера (макс. 10МБ)',
+    networkError: 'Ошибка сети. Проверьте подключение к интернету',
+    serverError: 'Ошибка сервера. Попробуйте позже',
+    notEnoughItems: 'Недостаточно вещей',
+    addTopAndBottom: 'Добавьте хотя бы один верх и один низ в гардероб',
+    failedToAddItem: 'Не удалось добавить вещь',
+    failedToDeleteItem: 'Не удалось удалить вещь',
+    failedToCreateOutfit: 'Не удалось создать образ',
+    failedToSaveOutfit: 'Не удалось сохранить образ',
+    success: 'Успешно',
+    outfitCreated: 'Образ создан',
+    addedToFavorites: 'Добавлено в избранное',
+    itemDeleted: 'Вещь удалена из гардероба',
   }
 } as const;
 

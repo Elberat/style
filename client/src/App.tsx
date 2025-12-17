@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider, useTheme } from '@/contexts/ThemeContext';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
-import { LanguageProvider } from '@/contexts/LanguageContext';
+import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Moon, Sun } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
@@ -107,9 +107,24 @@ function ThemeToggle({ floating = false }: { floating?: boolean }) {
 function AppContent() {
   const { user, isAuthenticated, login, register, logout } = useAuth();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [currentOutfit, setCurrentOutfit] = useState<MockOutfit | null>(null);
+
+  const getErrorMessage = (error: Error): string => {
+    const msg = error.message.toLowerCase();
+    if (msg.includes('413') || msg.includes('too large')) {
+      return t('imageTooLarge');
+    }
+    if (msg.includes('network') || msg.includes('fetch')) {
+      return t('networkError');
+    }
+    if (msg.includes('500') || msg.includes('server')) {
+      return t('serverError');
+    }
+    return t('errorOccurred');
+  };
 
   // Fetch wardrobe items
   const { data: wardrobeData = [], refetch: refetchWardrobe } = useQuery<ApiClothingItem[]>({
@@ -133,10 +148,10 @@ function AppContent() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/wardrobe'] });
-      toast({ title: 'Item Added!', description: 'Your clothing has been added to the wardrobe.' });
+      toast({ title: t('success'), description: t('itemAdded') });
     },
     onError: (error: Error) => {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('error'), description: getErrorMessage(error), variant: 'destructive' });
     }
   });
 
@@ -147,10 +162,10 @@ function AppContent() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/wardrobe'] });
-      toast({ title: 'Item Removed', description: 'The item has been removed from your wardrobe.' });
+      toast({ title: t('success'), description: t('itemDeleted') });
     },
     onError: (error: Error) => {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('error'), description: getErrorMessage(error), variant: 'destructive' });
     }
   });
 
@@ -164,10 +179,10 @@ function AppContent() {
       queryClient.invalidateQueries({ queryKey: ['/api/outfits'] });
       setCurrentOutfit(mapApiToMockOutfit(data));
       setCurrentPage('outfit');
-      toast({ title: 'Outfit Generated!', description: 'Here is your new outfit suggestion.' });
+      toast({ title: t('success'), description: t('outfitCreated') });
     },
     onError: (error: Error) => {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('error'), description: getErrorMessage(error), variant: 'destructive' });
     }
   });
 
@@ -180,10 +195,10 @@ function AppContent() {
     onSuccess: (data: ApiOutfit) => {
       queryClient.invalidateQueries({ queryKey: ['/api/outfits'] });
       setCurrentOutfit(mapApiToMockOutfit(data));
-      toast({ title: 'Saved!', description: 'Outfit added to your favorites.' });
+      toast({ title: t('success'), description: t('addedToFavorites') });
     },
     onError: (error: Error) => {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+      toast({ title: t('error'), description: getErrorMessage(error), variant: 'destructive' });
     }
   });
 
@@ -202,8 +217,8 @@ function AppContent() {
     
     if (tops.length === 0 || bottoms.length === 0) {
       toast({
-        title: 'Not enough items',
-        description: 'Please add at least one top and one bottom to your wardrobe.',
+        title: t('notEnoughItems'),
+        description: t('addTopAndBottom'),
         variant: 'destructive'
       });
       return;
