@@ -74,13 +74,27 @@ function mapApiToMockOutfit(outfit: ApiOutfit): MockOutfit {
   };
 }
 
-function ThemeToggle() {
+function ThemeToggle({ floating = false }: { floating?: boolean }) {
   const { theme, toggleTheme } = useTheme();
+  
+  if (floating) {
+    return (
+      <Button
+        variant="ghost"
+        size="icon"
+        style={{ position: 'fixed', top: '1rem', right: '1rem', zIndex: 9999 }}
+        onClick={toggleTheme}
+        data-testid="button-theme-toggle"
+      >
+        {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      </Button>
+    );
+  }
+  
   return (
     <Button
       variant="ghost"
       size="icon"
-      style={{ position: 'fixed', top: '1rem', right: '1rem', zIndex: 9999 }}
       onClick={toggleTheme}
       data-testid="button-theme-toggle"
     >
@@ -261,38 +275,41 @@ function AppContent() {
 
   if (!isAuthenticated) {
     return (
-      <LoginPage
-        onLogin={async (email, password) => {
-          try {
-            await login(email, password);
-            toast({
-              title: 'Welcome back!',
-              description: 'You have successfully signed in.'
-            });
-          } catch (error: any) {
-            toast({
-              title: 'Login failed',
-              description: error.message || 'Invalid credentials',
-              variant: 'destructive'
-            });
-          }
-        }}
-        onRegister={async (email, password, gender) => {
-          try {
-            await register(email, password, gender);
-            toast({
-              title: 'Account created!',
-              description: 'Welcome to StyleMix.'
-            });
-          } catch (error: any) {
-            toast({
-              title: 'Registration failed',
-              description: error.message || 'Could not create account',
-              variant: 'destructive'
-            });
-          }
-        }}
-      />
+      <>
+        <ThemeToggle floating />
+        <LoginPage
+          onLogin={async (email, password) => {
+            try {
+              await login(email, password);
+              toast({
+                title: 'Welcome back!',
+                description: 'You have successfully signed in.'
+              });
+            } catch (error: any) {
+              toast({
+                title: 'Login failed',
+                description: error.message || 'Invalid credentials',
+                variant: 'destructive'
+              });
+            }
+          }}
+          onRegister={async (email, password, gender) => {
+            try {
+              await register(email, password, gender);
+              toast({
+                title: 'Account created!',
+                description: 'Welcome to StyleMix.'
+              });
+            } catch (error: any) {
+              toast({
+                title: 'Registration failed',
+                description: error.message || 'Could not create account',
+                variant: 'destructive'
+              });
+            }
+          }}
+        />
+      </>
     );
   }
 
@@ -411,7 +428,6 @@ function App() {
       <TooltipProvider>
         <ThemeProvider>
           <AuthProvider>
-            <ThemeToggle />
             <AppContent />
             <Toaster />
           </AuthProvider>
