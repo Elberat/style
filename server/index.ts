@@ -9,6 +9,11 @@ import pg from "pg";
 const app = express();
 const httpServer = createServer(app);
 
+// Trust proxy for secure cookies behind Replit's infrastructure
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
@@ -34,6 +39,7 @@ app.use(session({
     secure: process.env.NODE_ENV === 'production',
     httpOnly: true,
     maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
+    sameSite: 'lax',
   },
 }));
 
